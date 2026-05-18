@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Website Interaktif Matematika</title>
+<style>
+:root{
+  --bg1:#fdf9f0;
+  --bg2:#e8f4ff;
+  --primary:#2563eb;
+  --secondary:#7c3aed;
+  --accent:#f59e0b;
+  --good:#16a34a;
+  --bad:#dc2626;
+  --card:#ffffff;
+  --text:#1f2937;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, #fff7cc 0%, transparent 30%),
+    radial-gradient(circle at top right, #dbeafe 0%, transparent 28%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+header{
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color:#fff;
+  padding:32px 18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+header .wrap{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+h1{margin:0;font-size:2rem}
+header p{margin:8px 0 0;opacity:.95}
+.badge{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.28);
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:600;
+}
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+section{
+  background:rgba(255,255,255,.82);
+  backdrop-filter: blur(6px);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:22px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 14px 30px rgba(37,99,235,.08);
+}
+h2{
+  margin:0 0 14px;
+  color:#0f172a;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+}
+.card{
+  background:linear-gradient(180deg,#fff, #f8fbff);
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.05);
+  transition:.25s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(0,0,0,.08);
+}
+.card h3{
+  margin:0 0 8px;
+  color:var(--primary);
+}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:12px 0 4px;
+}
+.btn{
+  border:none;
+  padding:12px 16px;
+  border-radius:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.secondary{background:#e5e7eb;color:#111827}
+.btn.accent{background:var(--accent);color:#111827}
+.quiz{
+  display:grid;
+  gap:14px;
+}
+.q{
+  background:linear-gradient(180deg,#fff,#f9fbff);
+  border:2px solid #dbeafe;
+  border-radius:18px;
+  padding:16px;
+  position:relative;
+}
+.q.correct{border-color:rgba(22,163,74,.45);background:#f0fdf4}
+.q.wrong{border-color:rgba(220,38,38,.35);background:#fef2f2}
+.q h3{
+  margin:0 0 10px;
+  color:#0f172a;
+}
+.type-tag{
+  display:inline-block;
+  margin-bottom:10px;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:.85rem;
+  font-weight:700;
+  background:#eff6ff;
+  color:var(--primary);
+}
+.opt{
+  display:block;
+  margin:8px 0;
+  padding:10px 12px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  cursor:pointer;
+  background:#fff;
+}
+.opt:hover{background:#f8fafc}
+.opt input{margin-right:8px}
+input[type="text"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #cbd5e1;
+  font-size:1rem;
+}
+.answer{
+  display:none;
+  margin-top:10px;
+  padding:12px;
+  border-radius:12px;
+  background:#eff6ff;
+  border-left:5px solid var(--primary);
+}
+.score-box{
+  background:linear-gradient(135deg,#dbeafe,#fef3c7);
+  border-radius:18px;
+  padding:16px;
+  font-size:1.1rem;
+  font-weight:800;
+}
+.footer-note{
+  margin-top:10px;
+  font-size:.92rem;
+  color:#475569;
+}
+@media (max-width:640px){
+  h1{font-size:1.5rem}
+  header .wrap{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Belajar Matematika Seru ✨</h1>
+      <p>Website interaktif untuk materi dan latihan 30 soal sesuai kisi-kisi.</p>
+    </div>
+    <div class="badge">Kelas 5–6 SD</div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Materi Pembelajaran</h2>
+    <div class="grid" id="materials"></div>
+  </section>
+
+  <section>
+    <h2>Latihan Soal Interaktif</h2>
+    <div class="toolbar">
+      <button class="btn primary" onclick="checkAnswers()">Periksa Jawaban</button>
+      <button class="btn secondary" onclick="resetQuiz()">Reset</button>
+      <button class="btn accent" onclick="window.print()">Cetak</button>
+    </div>
+    <div class="quiz" id="quiz"></div>
+    <div id="score" class="score-box"></div>
+    <div class="footer-note">Skor dihitung otomatis dari jawaban benar sesuai bobot soal.</div>
+  </section>
+</main>
+
+<script>
+const materials = [
+  ['KPK dan FPB','Menentukan kelipatan persekutuan terkecil dan faktor persekutuan terbesar dalam masalah sehari-hari.'],
+  ['Pecahan','Operasi penjumlahan, pengurangan, perkalian, pembagian, dan konversi ke desimal.'],
+  ['Bangun Datar','Keliling dan luas persegi, persegi panjang, segitiga, dan jajar genjang.'],
+  ['Satuan Waktu','Konversi detik, menit, jam, hari, minggu, bulan, dan tahun.'],
+  ['Sudut','Mengenali sudut lancip, siku-siku, dan tumpul.'],
+  ['Bangun Ruang','Ciri kubus dan balok, serta tampak depan, atas, dan samping.'],
+  ['Data dan Peluang','Membaca data hasil pengukuran dan menilai kemungkinan kejadian.']
+];
+
+const quiz = [
+  {type:'BS',q:'1. Pecahan 1/2 sama dengan 0,5.',a:'Benar',ex:'Karena 1/2 = 0,5.'},
+  {type:'BS',q:'2. KPK dari 4 dan 6 adalah 8.',a:'Salah',ex:'KPK 4 dan 6 adalah 12.'},
+  {type:'PG',q:'3. Hasil 1/4 × 8 adalah ...',o:['1','2','4','8'],a:1,ex:'1/4 × 8 = 2.'},
+  {type:'PG',q:'4. 3 jam = ... menit',o:['90','120','150','180'],a:3,ex:'3 × 60 = 180 menit.'},
+  {type:'PG',q:'5. Bangun datar yang memiliki 4 sisi sama panjang adalah ...',o:['Segitiga','Persegi','Trapesium','Layang-layang'],a:1,ex:'Persegi memiliki 4 sisi sama panjang.'},
+  {type:'PG',q:'6. 2/5 + 1/5 = ...',o:['1/5','2/5','3/5','4/5'],a:2,ex:'Penyebut sama, pembilang dijumlahkan.'},
+  {type:'PG',q:'7. Luas persegi dengan sisi 6 cm adalah ...',o:['12 cm²','24 cm²','30 cm²','36 cm²'],a:3,ex:'Luas = 6 × 6 = 36 cm².'},
+  {type:'PG',q:'8. Ciri kubus adalah ...',o:['6 sisi berbentuk persegi','2 sisi berbentuk segitiga','8 sisi berbentuk segitiga','1 sisi berbentuk lingkaran'],a:0,ex:'Kubus memiliki 6 sisi berbentuk persegi.'},
+  {type:'PG',q:'9. Hasil 3/4 × 4 adalah ...',o:['1','2','3','4'],a:2,ex:'3/4 × 4 = 3.'},
+  {type:'PG',q:'10. 1/2 ÷ 2 = ...',o:['1/4','1/3','1','2'],a:0,ex:'1/2 ÷ 2 = 1/4.'},
+  {type:'PG',q:'11. Pecahan 3/10 dalam desimal adalah ...',o:['0,3','0,03','3,0','0,13'],a:0,ex:'3/10 = 0,3.'},
+  {type:'PG',q:'12. Gambar depan kubus umumnya berbentuk ...',o:['Segitiga','Persegi','Lingkaran','Jajar genjang'],a:1,ex:'Tampak depan kubus biasanya persegi.'},
+  {type:'PG',q:'13. Jika balok dibentuk dari 12 kubus satuan, ini menunjukkan ...',o:['Penguraian bangun ruang','Keliling bangun datar','Luas segitiga','Konversi waktu'],a:0,ex:'Itu menunjukkan konstruksi/penguraian bangun ruang.'},
+  {type:'PG',q:'14. Perbandingan 2 apel : 3 jeruk ditulis ...',o:['2:3','3:2','2+3','2/3'],a:0,ex:'Ditulis 2:3.'},
+  {type:'PG',q:'15. 2 jam 30 menit = ... menit',o:['120','130','150','180'],a:2,ex:'2 jam = 120 menit, ditambah 30 menit = 150 menit.'},
+  {type:'MJ',q:'16. Tentukan benar atau salah: A) 1/3 = 0,33... B) 1/3 = 0,3.',a:['Benar','Salah'],ex:'A benar, B salah.'},
+  {type:'MJ',q:'17. Tentukan benar atau salah: A) Keliling persegi = 4 × sisi. B) Luas persegi = 4 × sisi.',a:['Benar','Salah'],ex:'A benar, B salah.'},
+  {type:'MJ',q:'18. Tentukan benar atau salah: A) 2/3 × 3 = 2. B) 2/3 × 3 = 3.',a:['Benar','Salah'],ex:'A benar, B salah.'},
+  {type:'MJ',q:'19. Tentukan benar atau salah: A) Tampak samping balok bisa berupa persegi panjang. B) Tampak samping balok selalu berbentuk lingkaran.',a:['Benar','Salah'],ex:'A benar, B salah.'},
+  {type:'MJ',q:'20. Tentukan benar atau salah: A) Rasio 4:2 dapat disederhanakan menjadi 2:1. B) Rasio 4:2 dapat disederhanakan menjadi 4:1.',a:['Benar','Salah'],ex:'A benar, B salah.'},
+  {type:'IS',q:'21. Sudut siku-siku besarnya ... derajat.',a:'90',ex:'Sudut siku-siku = 90 derajat.'},
+  {type:'IS',q:'22. Luas persegi panjang p=8 cm dan l=3 cm adalah ... cm².',a:'24',ex:'8 × 3 = 24 cm².'},
+  {type:'IS',q:'23. 1/2 ÷ 4 = ...',a:'1/8',ex:'1/2 ÷ 4 = 1/8.'},
+  {type:'IS',q:'24. Jika 3 buku seharga Rp12.000, maka 1 buku harganya Rp ...',a:'4000',ex:'12.000 ÷ 3 = 4.000.'},
+  {type:'IS',q:'25. Rasio 6 bola merah dan 3 bola biru disederhanakan menjadi ...',a:'2:1',ex:'6:3 = 2:1.'},
+  {type:'UT',q:'26. Sebutkan FPB dari 12 dan 18.',a:'6',ex:'FPB 12 dan 18 adalah 6.'},
+  {type:'UT',q:'27. Tabel frekuensi data: 40, 42, 40, 45, 42. Nilai yang paling sering muncul adalah ...',a:'40 dan 42',accept:['40 dan 42','40, 42'],ex:'40 dan 42 masing-masing muncul 2 kali.'},
+  {type:'UT',q:'28. Jelaskan hasil dari rasio 2:5 jika jumlah seluruh bagian 35.',a:'10 dan 25',accept:['10 dan 25','10,25'],ex:'35 dibagi 7 bagian = 5 per bagian, jadi 2 bagian = 10 dan 5 bagian = 25.'},
+  {type:'UT',q:'29. Sebutkan 3 ciri kubus.',a:'6 sisi, 12 rusuk, 8 titik sudut',accept:['6 sisi, 12 rusuk, 8 titik sudut','6 sisi 12 rusuk 8 titik sudut'],ex:'Kubus memiliki 6 sisi, 12 rusuk, 8 titik sudut.'},
+  {type:'UT',q:'30. Jika peluang hujan lebih kecil daripada cerah, kejadian yang lebih mungkin adalah ...',a:'cerah',ex:'Kejadian dengan peluang lebih besar adalah cerah.'}
+];
+
+function renderMaterials(){
+  document.getElementById('materials').innerHTML = materials.map(m => `
+    <div class="card">
+      <h3>${m[0]}</h3>
+      <p>${m[1]}</p>
+    </div>`).join('');
+}
+
+function renderQuiz(){
+  document.getElementById('quiz').innerHTML = quiz.map((x,i)=>{
+    let h = `<div class="q" id="q${i}">
+      <div class="type-tag">${x.type === 'PG' ? 'Pilihan Ganda' : x.type === 'BS' ? 'Benar-Salah' : x.type === 'MJ' ? 'Pilihan Ganda Kompleks' : 'Uraian Terbatas'}</div>
+      <h3>${x.q}</h3>`;
+    if(x.type === 'PG'){
+      h += x.o.map((o,j)=>`
+        <label class="opt"><input type="radio" name="q${i}" value="${j}"> ${o}</label>
+      `).join('');
+    } else if(x.type === 'BS' || x.type === 'MJ'){
+      h += ['Benar','Salah'].map(o=>`
+        <label class="opt"><input type="radio" name="q${i}" value="${o}"> ${o}</label>
+      `).join('');
+    } else {
+      h += `<input type="text" name="q${i}" placeholder="Tulis jawaban singkat">`;
+    }
+    h += `<div class="answer" id="a${i}"></div></div>`;
+    return h;
+  }).join('');
+}
+
+function getVal(i){
+  const q = quiz[i];
+  if(q.type === 'PG' || q.type === 'BS' || q.type === 'MJ'){
+    const v = document.querySelector(`[name=q${i}]:checked`);
+    return v ? v.value : '';
+  }
+  return document.querySelector(`[name=q${i}]`).value.trim().toLowerCase();
+}
+
+function checkAnswers(){
+  let score = 0;
+  quiz.forEach((q,i)=>{
+    const box = document.getElementById(`q${i}`);
+    const out = document.getElementById(`a${i}`);
+    let correct = false;
+    let user = getVal(i);
+
+    if(q.type === 'PG'){
+      correct = String(q.a) === user;
+    } else if(q.type === 'BS' || q.type === 'MJ'){
+      correct = q.a === user;
+    } else {
+      const acc = q.accept || [q.a];
+      correct = acc.map(v => String(v).toLowerCase()).includes(user);
+    }
+
+    if(correct){
+      score += (q.type === 'UT' ? 3 : (q.type === 'IS' ? 2 : (q.type === 'BS' || q.type === 'MJ' ? 2 : 1)));
+      box.className = 'q correct';
+    } else {
+      box.className = 'q wrong';
+    }
+
+    out.style.display = 'block';
+    out.innerHTML = `<strong>Kunci:</strong> ${Array.isArray(q.a) ? q.a.join(' / ') : (q.type === 'PG' ? q.o[q.a] : q.a)}<br><strong>Penjelasan:</strong> ${q.ex}`;
+  });
+
+  document.getElementById('score').textContent = `Skor akhir: ${score} poin`;
+}
+
+function resetQuiz(){
+  document.querySelectorAll('input').forEach(i=>{
+    if(i.type === 'radio' || i.type === 'checkbox') i.checked = false;
+    else if(i.type === 'text') i.value = '';
+  });
+  document.querySelectorAll('.q').forEach(q=>q.className='q');
+  document.querySelectorAll('.answer').forEach(a=>{
+    a.style.display='none';
+    a.innerHTML='';
+  });
+  document.getElementById('score').textContent = '';
+}
+
+renderMaterials();
+renderQuiz();
+</script>
+</body>
+</html>
